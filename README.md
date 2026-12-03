@@ -15,7 +15,15 @@ For an iPhone simulator development build on macOS, run `npm run ios`. The previ
 
 ## Install on Apple Watch
 
-The phone app embeds the watchOS 11+ target. Edit the source here in `targets/walk`. Build and sign from [ios_app](../ios_app/README.md) with the same Apple development team on both targets. The phone generates the Watch target on prebuild, so rerun prebuild after adding Watch source files or changing target configuration.
+On macOS, complete the Xcode, dependency, and signing setup in [ios_app](../ios_app/README.md). Keep `ios_app` beside this directory, connect the paired iPhone to the Mac, and enable Developer Mode on the iPhone and Apple Watch. Run the release build from `watch_app`.
+
+```sh
+pnpm ios:release -- --device
+```
+
+Select the physical iPhone when prompted. The command builds the iPhone app in Release mode without starting Metro and embeds the watchOS 11+ companion. If the companion does not install automatically, install **Walking Study** from the Watch app on the iPhone.
+
+Edit the Watch source here in `targets/walk`. Use the same Apple development team for both targets. Rerun prebuild from `ios_app` after adding Watch source files or changing target configuration.
 
 Open the companion on the Watch, start a paired trial from the iPhone, and confirm **Start walk** on the Watch. The Watch requests permission to read heart rate and save the walking workout. It caches live raw samples when available and uses the saved workout’s HealthKit association to verify the final series. Interrupted recovery data is flagged when the final workout source could not be verified.
 

@@ -6,6 +6,7 @@
   "scripts": {
     "start": "expo start",
     "ios": "expo run:ios",
+    "ios:release": "node scripts/release-ios.cjs",
     "typecheck": "tsc --noEmit"
   },
   "engines": { "node": ">=22.13" },
